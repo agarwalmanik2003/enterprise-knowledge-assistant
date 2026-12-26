@@ -1,0 +1,125 @@
+{
+  "requests": [
+    {
+      "kind": "grounded_answer",
+      "case": "engineering",
+      "ms": 961.63,
+      "usage": {
+        "prompt": 3095,
+        "completion": 233,
+        "total": 3328
+      }
+    },
+    {
+      "kind": "grounded_answer",
+      "case": "expense",
+      "ms": 852.72,
+      "usage": {
+        "prompt": 3396,
+        "completion": 255,
+        "total": 3651
+      }
+    },
+    {
+      "kind": "Plan",
+      "case": "expense",
+      "ms": 634.86,
+      "usage": {
+        "prompt": 709,
+        "completion": 344,
+        "total": 1053
+      }
+    },
+    {
+      "kind": "grounded_answer",
+      "case": "expense"
+    },
+    {
+      "kind": "grounded_answer",
+      "case": "PTO"
+    }
+  ],
+  "steps": [
+    {
+      "case": "engineering",
+      "action": "chat",
+      "retrieval_ms": [
+        11890.15
+      ],
+      "ms": 12953.51,
+      "http": 200,
+      "status": "awaiting_feedback",
+      "attempt": 1,
+      "answer": "**Anyone** can propose to revert a merge request at GitLab. The handbook states that any engineer may open a revert merge request, and the revert will then go to maintainer review for approval.\n\n**Rule**: All GitLab engineers are allowed to propose a revert.\n\n**Eligibility**: No special role or permission is required beyond being a GitLab engineer.\n\n",
+      "clarification": null,
+      "citations": [
+        [
+          "ENG001",
+          15,
+          40
+        ]
+      ]
+    },
+    {
+      "case": "engineering",
+      "action": "feedback",
+      "retrieval_ms": [],
+      "ms": 26.21,
+      "http": 200,
+      "status": "resolved",
+      "attempt": 1,
+      "answer": "**Anyone** can propose to revert a merge request at GitLab. The handbook states that any engineer may open a revert merge request, and the revert will then go to maintainer review for approval.\n\n**Rule**: All GitLab engineers are allowed to propose a revert.\n\n**Eligibility**: No special role or permission is required beyond being a GitLab engineer.\n\n",
+      "clarification": null,
+      "citations": [
+        [
+          "ENG001",
+          15,
+          40
+        ]
+      ]
+    },
+    {
+      "case": "expense",
+      "action": "chat",
+      "retrieval_ms": [
+        1592.45
+      ],
+      "ms": 2467.4,
+      "http": 200,
+      "status": "awaiting_feedback",
+      "attempt": 1,
+      "answer": "**Rule**: Expense claims that are more than 90 days old are not reimbursed unless the team member’s Manager explicitly approves them. This is stated in the Global Travel and Expense Policy and the Spending Company Money guidelines.\n\n**Eligibility**: The team member’s purchase was 100 days ago, which exceeds the 90‑day threshold. Therefore, under normal circumstances the expense would not be reimbursed. The only way it could still be paid is if the Manager gives explicit approval for the late claim.\n\n**Next step**: The team member should contact their Manager to request approval for the late expense. If the Manager approves, the expense can then be processed for reimbursement.\n",
+      "clarification": null,
+      "citations": [
+        [
+          "FIN004",
+          7,
+          14
+        ],
+        [
+          "ACC002",
+          53,
+          60
+        ]
+      ]
+    },
+    {
+      "case": "expense",
+      "action": "feedback",
+      "retrieval_ms": [
+        2514.87
+      ],
+      "ms": 3250.8,
+      "http": 429
+    },
+    {
+      "case": "PTO",
+      "action": "chat",
+      "retrieval_ms": [
+        1709.28
+      ],
+      "ms": 1810.16,
+      "http": 429
+    }
+  ]
+}

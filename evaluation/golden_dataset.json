@@ -1,0 +1,1152 @@
+[
+  {
+    "question_id": "Q001",
+    "question": "Who can propose reverting a merge request at GitLab?",
+    "expected_answer": "Any team member can propose a revert; the workflow encourages acting when an MR causes a problem.",
+    "department": "engineering",
+    "expected_document_ids": [
+      "ENG001"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ENG001",
+        "source_url": "https://handbook.gitlab.com/handbook/engineering/workflow/",
+        "relative_path": "knowledge_base/engineering/ENG001_workflow.md",
+        "line_start": 15,
+        "line_end": 28,
+        "anchor_line": 18
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q002",
+    "question": "What condition supports reverting an MR rather than leaving it in place?",
+    "expected_answer": "A breakage without an acceptable workaround, such as a severe regression, CI health incident or failing migration, supports reverting. Also check that there are no dependencies on the change.",
+    "department": "engineering",
+    "expected_document_ids": [
+      "ENG001"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ENG001",
+        "source_url": "https://handbook.gitlab.com/handbook/engineering/workflow/",
+        "relative_path": "knowledge_base/engineering/ENG001_workflow.md",
+        "line_start": 15,
+        "line_end": 32,
+        "anchor_line": 22
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q003",
+    "question": "For a medium-risk merge request outside compliance-control scope, how many human reviewers are needed?",
+    "expected_answer": "One human reviewer. Until the agent review rules change, the author or engineer directing the agent cannot approve their own change.",
+    "department": "engineering",
+    "expected_document_ids": [
+      "ENG002"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ENG002",
+        "source_url": "https://handbook.gitlab.com/handbook/engineering/workflow/code-review/",
+        "relative_path": "knowledge_base/engineering/ENG002_code_review.md",
+        "line_start": 12,
+        "line_end": 29,
+        "anchor_line": 19
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q004",
+    "question": "How is high-risk code reviewed under the risk-based process?",
+    "expected_answer": "A second independent human reviewer is required for high-risk changes, such as material changes to authentication or database schema.",
+    "department": "engineering",
+    "expected_document_ids": [
+      "ENG002"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ENG002",
+        "source_url": "https://handbook.gitlab.com/handbook/engineering/workflow/code-review/",
+        "relative_path": "knowledge_base/engineering/ENG002_code_review.md",
+        "line_start": 12,
+        "line_end": 30,
+        "anchor_line": 20
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q005",
+    "question": "What happens between committing code to a feature branch and merging it to the default branch?",
+    "expected_answer": "Create a merge request, run the CI/CD pipeline, complete risk-based code review, then merge into the default branch.",
+    "department": "engineering",
+    "expected_document_ids": [
+      "ENG003"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ENG003",
+        "source_url": "https://handbook.gitlab.com/handbook/engineering/testing/deployment_paths/",
+        "relative_path": "knowledge_base/engineering/ENG003_deployment.md",
+        "line_start": 5,
+        "line_end": 22,
+        "anchor_line": 12
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q006",
+    "question": "Do post-deployment migrations run immediately after every deploy?",
+    "expected_answer": "No. They use a separate workflow, typically approximately daily, and can be deferred during patch or release windows or blocking incidents.",
+    "department": "engineering",
+    "expected_document_ids": [
+      "ENG003"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ENG003",
+        "source_url": "https://handbook.gitlab.com/handbook/engineering/testing/deployment_paths/",
+        "relative_path": "knowledge_base/engineering/ENG003_deployment.md",
+        "line_start": 72,
+        "line_end": 77,
+        "anchor_line": 74
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q007",
+    "question": "What is the approach to assigning blame during an incident review?",
+    "expected_answer": "The review is blameless: focus on understanding how and why the incident occurred and improving systems and engineering culture, rather than blaming individuals.",
+    "department": "engineering",
+    "expected_document_ids": [
+      "ENG004"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ENG004",
+        "source_url": "https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/incident-review/",
+        "relative_path": "knowledge_base/engineering/ENG004_incident_management.md",
+        "line_start": 7,
+        "line_end": 16,
+        "anchor_line": 11
+      }
+    ],
+    "user_role": "engineering",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q008",
+    "question": "Who opens the review issue for a severity 1 or 2 incident?",
+    "expected_answer": "The Incident Lead opens the review issue as part of post-incident work.",
+    "department": "engineering",
+    "expected_document_ids": [
+      "ENG004"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ENG004",
+        "source_url": "https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/incident-review/",
+        "relative_path": "knowledge_base/engineering/ENG004_incident_management.md",
+        "line_start": 26,
+        "line_end": 35,
+        "anchor_line": 28
+      }
+    ],
+    "user_role": "engineering",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q009",
+    "question": "In what priority order does GitLab aim to manage operational changes?",
+    "expected_answer": "Safety first, effectiveness second and efficiency third.",
+    "department": "engineering",
+    "expected_document_ids": [
+      "ENG005"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ENG005",
+        "source_url": "https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/change-management/",
+        "relative_path": "knowledge_base/engineering/ENG005_change_management.md",
+        "line_start": 5,
+        "line_end": 12,
+        "anchor_line": 9
+      }
+    ],
+    "user_role": "engineering",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q010",
+    "question": "Is the staging environment in scope for change management?",
+    "expected_answer": "Yes. Staging is part of the operational environment and is important to the GitLab.com release process. Application deployments are separately excluded from this process.",
+    "department": "engineering",
+    "expected_document_ids": [
+      "ENG005"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ENG005",
+        "source_url": "https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/change-management/",
+        "relative_path": "knowledge_base/engineering/ENG005_change_management.md",
+        "line_start": 13,
+        "line_end": 18,
+        "anchor_line": 15
+      }
+    ],
+    "user_role": "engineering",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q011",
+    "question": "What is the mission of the FP&A team?",
+    "expected_answer": "Enable leadership and FP&A to plan, prioritize and execute effectively to maximize long-term company valuation.",
+    "department": "finance",
+    "expected_document_ids": [
+      "FIN001"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "FIN001",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/",
+        "relative_path": "knowledge_base/finance/FIN001_financial_planning.md",
+        "line_start": 1,
+        "line_end": 5,
+        "anchor_line": 3
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q012",
+    "question": "Who approves the Annual Operating Plan and how often?",
+    "expected_answer": "The board of directors approves the Annual Operating Plan annually.",
+    "department": "finance",
+    "expected_document_ids": [
+      "FIN001"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "FIN001",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/",
+        "relative_path": "knowledge_base/finance/FIN001_financial_planning.md",
+        "line_start": 59,
+        "line_end": 64,
+        "anchor_line": 63
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q013",
+    "question": "How frequently do FP&A and Accounting sync to discuss close dates?",
+    "expected_answer": "They sync every two weeks on Thursday to discuss close dates, open items, questions and process improvements.",
+    "department": "finance",
+    "expected_document_ids": [
+      "FIN002"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "FIN002",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/corporate-finance/",
+        "relative_path": "knowledge_base/finance/FIN002_forecasting.md",
+        "line_start": 13,
+        "line_end": 20,
+        "anchor_line": 17
+      }
+    ],
+    "user_role": "finance",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q014",
+    "question": "When does Corporate FP&A review revenue actuals and variances with the Revenue team?",
+    "expected_answer": "During monthly and quarter-end revenue variance work; actuals are also reviewed at a monthly meeting.",
+    "department": "finance",
+    "expected_document_ids": [
+      "FIN002"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "FIN002",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/corporate-finance/",
+        "relative_path": "knowledge_base/finance/FIN002_forecasting.md",
+        "line_start": 37,
+        "line_end": 41,
+        "anchor_line": 39
+      }
+    ],
+    "user_role": "finance",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q015",
+    "question": "Which function manages supplier selection, negotiation, contracting, purchasing and renewals?",
+    "expected_answer": "Procurement manages the supplier lifecycle, including vendor selection, commercial terms, purchases, renewals and offboarding.",
+    "department": "finance",
+    "expected_document_ids": [
+      "FIN003"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "FIN003",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/procurement/",
+        "relative_path": "knowledge_base/finance/FIN003_procurement.md",
+        "line_start": 5,
+        "line_end": 10,
+        "anchor_line": 7
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q016",
+    "question": "Which system is used to start most procurement requests and how do employees access it?",
+    "expected_answer": "Zip is the main procurement system; employees can open it via their Okta home page or submit a request for access.",
+    "department": "finance",
+    "expected_document_ids": [
+      "FIN003"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "FIN003",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/procurement/",
+        "relative_path": "knowledge_base/finance/FIN003_procurement.md",
+        "line_start": 124,
+        "line_end": 136,
+        "anchor_line": 126
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q017",
+    "question": "What happens if an employee submits an expense claim more than 90 days after purchase?",
+    "expected_answer": "The claim will not be reimbursed unless the employee’s manager approves it.",
+    "department": "finance",
+    "expected_document_ids": [
+      "FIN004"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "FIN004",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/spending-company-money/",
+        "relative_path": "knowledge_base/finance/FIN004_spending.md",
+        "line_start": 7,
+        "line_end": 14,
+        "anchor_line": 12
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q018",
+    "question": "Can team members knowingly submit personal purchases not covered by the expense policy?",
+    "expected_answer": "No. Doing so violates the Code of Business Conduct and Ethics.",
+    "department": "finance",
+    "expected_document_ids": [
+      "FIN004"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "FIN004",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/spending-company-money/",
+        "relative_path": "knowledge_base/finance/FIN004_spending.md",
+        "line_start": 7,
+        "line_end": 14,
+        "anchor_line": 13
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q019",
+    "question": "What can an Adaptive Insights administrator do with plan versions?",
+    "expected_answer": "Create, modify and lock versions of a plan.",
+    "department": "finance",
+    "expected_document_ids": [
+      "FIN005"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "FIN005",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/adaptive-insights/",
+        "relative_path": "knowledge_base/finance/FIN005_financial_systems.md",
+        "line_start": 12,
+        "line_end": 15,
+        "anchor_line": 14
+      }
+    ],
+    "user_role": "finance",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q020",
+    "question": "Where in Adaptive Insights can the user find the balance sheet?",
+    "expected_answer": "Open Sheets, then select Balance Sheet.",
+    "department": "finance",
+    "expected_document_ids": [
+      "FIN005"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "FIN005",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/adaptive-insights/",
+        "relative_path": "knowledge_base/finance/FIN005_financial_systems.md",
+        "line_start": 90,
+        "line_end": 93,
+        "anchor_line": 92
+      }
+    ],
+    "user_role": "finance",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q021",
+    "question": "How much notice should I give for three days of planned PTO?",
+    "expected_answer": "Discuss it with your manager first and give at least six business days of notice, coordinating with your team and stakeholders.",
+    "department": "hr",
+    "expected_document_ids": [
+      "HR001"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "HR001",
+        "source_url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/",
+        "relative_path": "knowledge_base/hr/HR001_leave.md",
+        "line_start": 23,
+        "line_end": 31,
+        "anchor_line": 25
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q022",
+    "question": "Where must GitLab team members record time away?",
+    "expected_answer": "Workday is the required place to record time away; PTO can also be entered using its Slack integration.",
+    "department": "hr",
+    "expected_document_ids": [
+      "HR001"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "HR001",
+        "source_url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/",
+        "relative_path": "knowledge_base/hr/HR001_leave.md",
+        "line_start": 32,
+        "line_end": 40,
+        "anchor_line": 37
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q023",
+    "question": "What is the purpose of the TaNewKi welcome call?",
+    "expected_answer": "It is a Zoom pre-onboarding AMA for incoming team members to meet others and ask questions before their start date.",
+    "department": "hr",
+    "expected_document_ids": [
+      "HR002"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "HR002",
+        "source_url": "https://handbook.gitlab.com/handbook/people-group/general-onboarding/",
+        "relative_path": "knowledge_base/hr/HR002_onboarding.md",
+        "line_start": 22,
+        "line_end": 34,
+        "anchor_line": 24
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q024",
+    "question": "Which Slack channel is suggested for questions that the handbook cannot answer during onboarding?",
+    "expected_answer": "The #questions channel.",
+    "department": "hr",
+    "expected_document_ids": [
+      "HR002"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "HR002",
+        "source_url": "https://handbook.gitlab.com/handbook/people-group/general-onboarding/",
+        "relative_path": "knowledge_base/hr/HR002_onboarding.md",
+        "line_start": 58,
+        "line_end": 69,
+        "anchor_line": 65
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q025",
+    "question": "Which team facilitates offboarding and who does it collaborate with?",
+    "expected_answer": "People Operations coordinates offboarding with stakeholders including Team Member Relations, IT Operations and Payroll.",
+    "department": "hr",
+    "expected_document_ids": [
+      "HR003"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "HR003",
+        "source_url": "https://handbook.gitlab.com/handbook/people-group/offboarding/",
+        "relative_path": "knowledge_base/hr/HR003_offboarding.md",
+        "line_start": 6,
+        "line_end": 13,
+        "anchor_line": 8
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q026",
+    "question": "What is the general property-return threshold on offboarding?",
+    "expected_answer": "Company property worth more than USD 1,000 must be returned. For laptops, separately consult the buyback and return policy.",
+    "department": "hr",
+    "expected_document_ids": [
+      "HR003"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "HR003",
+        "source_url": "https://handbook.gitlab.com/handbook/people-group/offboarding/",
+        "relative_path": "knowledge_base/hr/HR003_offboarding.md",
+        "line_start": 313,
+        "line_end": 320,
+        "anchor_line": 315
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q027",
+    "question": "Does the all-remote manifesto favor fixed hours or flexible hours?",
+    "expected_answer": "It favors flexible work hours rather than fixed hours.",
+    "department": "hr",
+    "expected_document_ids": [
+      "HR004"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "HR004",
+        "source_url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/guide/",
+        "relative_path": "knowledge_base/hr/HR004_remote_work.md",
+        "line_start": 16,
+        "line_end": 29,
+        "anchor_line": 21
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q028",
+    "question": "Why does the all-remote guide recommend handbook-first documentation?",
+    "expected_answer": "A single reliable knowledge source reduces repeated questions, interruptions and unnecessary meetings, and improves knowledge sharing.",
+    "department": "hr",
+    "expected_document_ids": [
+      "HR004"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "HR004",
+        "source_url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/guide/",
+        "relative_path": "knowledge_base/hr/HR004_remote_work.md",
+        "line_start": 238,
+        "line_end": 243,
+        "anchor_line": 240
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q029",
+    "question": "What are the three performance categories in talent assessment?",
+    "expected_answer": "Developing, Performing and Exceeding; performance considers both results and behaviors.",
+    "department": "hr",
+    "expected_document_ids": [
+      "HR005"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "HR005",
+        "source_url": "https://handbook.gitlab.com/handbook/people-group/talent-assessment/",
+        "relative_path": "knowledge_base/hr/HR005_performance.md",
+        "line_start": 144,
+        "line_end": 147,
+        "anchor_line": 146
+      }
+    ],
+    "user_role": "hr",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q030",
+    "question": "How does growth potential differ from performance?",
+    "expected_answer": "Performance concerns past and present outcomes and behavior, while growth potential looks toward future capacity and willingness to take on broader or more complex work and learn new skills.",
+    "department": "hr",
+    "expected_document_ids": [
+      "HR005"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "HR005",
+        "source_url": "https://handbook.gitlab.com/handbook/people-group/talent-assessment/",
+        "relative_path": "knowledge_base/hr/HR005_performance.md",
+        "line_start": 256,
+        "line_end": 265,
+        "anchor_line": 258
+      }
+    ],
+    "user_role": "hr",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q031",
+    "question": "How should a team member contact the IT helpdesk?",
+    "expected_answer": "Use the Compass app in Slack or email it-help@gitlab.com; avoid direct messages to individuals for routine issues.",
+    "department": "it_support",
+    "expected_document_ids": [
+      "IT001"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "IT001",
+        "source_url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/",
+        "relative_path": "knowledge_base/it_support/IT001_helpdesk.md",
+        "line_start": 8,
+        "line_end": 14,
+        "anchor_line": 11
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q032",
+    "question": "What support coverage does the end-user service desk provide?",
+    "expected_answer": "24 hours per day, five days per week, for issues such as access, authentication and laptop problems.",
+    "department": "it_support",
+    "expected_document_ids": [
+      "IT001"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "IT001",
+        "source_url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/",
+        "relative_path": "knowledge_base/it_support/IT001_helpdesk.md",
+        "line_start": 15,
+        "line_end": 20,
+        "anchor_line": 17
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q033",
+    "question": "Why does GitLab use Okta?",
+    "expected_answer": "To centrally manage cloud app login, automate provisioning and deprovisioning and apply trust- and risk-based authentication controls.",
+    "department": "it_support",
+    "expected_document_ids": [
+      "IT002"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "IT002",
+        "source_url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/okta/",
+        "relative_path": "knowledge_base/it_support/IT002_authentication.md",
+        "line_start": 15,
+        "line_end": 23,
+        "anchor_line": 20
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q034",
+    "question": "What benefit does Okta offer employees who use many applications?",
+    "expected_answer": "A single dashboard for applications plus managed single sign-on and MFA.",
+    "department": "it_support",
+    "expected_document_ids": [
+      "IT002"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "IT002",
+        "source_url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/okta/",
+        "relative_path": "knowledge_base/it_support/IT002_authentication.md",
+        "line_start": 24,
+        "line_end": 29,
+        "anchor_line": 26
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q035",
+    "question": "Will the newest laptop model be available immediately at GitLab after it is announced?",
+    "expected_answer": "Not necessarily. Existing stock is used first, and availability varies by region and inventory.",
+    "department": "it_support",
+    "expected_document_ids": [
+      "IT003"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "IT003",
+        "source_url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/laptop-management/",
+        "relative_path": "knowledge_base/it_support/IT003_hardware.md",
+        "line_start": 5,
+        "line_end": 18,
+        "anchor_line": 13
+      }
+    ],
+    "user_role": "it_support",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q036",
+    "question": "Which laptop operating systems are generally supported?",
+    "expected_answer": "macOS and Linux are approved; Apple is standard, Linux has limited support, and Windows is not generally supported for team member laptops.",
+    "department": "it_support",
+    "expected_document_ids": [
+      "IT003"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "IT003",
+        "source_url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/laptop-management/",
+        "relative_path": "knowledge_base/it_support/IT003_hardware.md",
+        "line_start": 19,
+        "line_end": 26,
+        "anchor_line": 21
+      }
+    ],
+    "user_role": "it_support",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q037",
+    "question": "What is the first step in activating a new employee’s Okta account?",
+    "expected_answer": "Check the personal email on a mobile device for the activation message, follow its link, set a password and configure Okta Verify.",
+    "department": "it_support",
+    "expected_document_ids": [
+      "IT004"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "IT004",
+        "source_url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/onboarding101/",
+        "relative_path": "knowledge_base/it_support/IT004_device_setup.md",
+        "line_start": 22,
+        "line_end": 31,
+        "anchor_line": 24
+      }
+    ],
+    "user_role": "employee",
+    "os": "macos",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q038",
+    "question": "What authentication method is required to set up a GitLab-managed Mac?",
+    "expected_answer": "Either Okta Verify or an enrolled FIDO2 security key such as a YubiKey.",
+    "department": "it_support",
+    "expected_document_ids": [
+      "IT004"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "IT004",
+        "source_url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/onboarding101/",
+        "relative_path": "knowledge_base/it_support/IT004_device_setup.md",
+        "line_start": 22,
+        "line_end": 31,
+        "anchor_line": 30
+      }
+    ],
+    "user_role": "employee",
+    "os": "macos",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q039",
+    "question": "How is Zoom kept up to date on GitLab Macs?",
+    "expected_answer": "Munki manages the Zoom app and automatically distributes updates for security and features.",
+    "department": "it_support",
+    "expected_document_ids": [
+      "IT005"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "IT005",
+        "source_url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/supported-apps/zoom/",
+        "relative_path": "knowledge_base/it_support/IT005_video_conferencing.md",
+        "line_start": 8,
+        "line_end": 20,
+        "anchor_line": 10
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q040",
+    "question": "Where should employees ask for additional Zoom help?",
+    "expected_answer": "Use the Compass app in Slack or email it-help@gitlab.com.",
+    "department": "it_support",
+    "expected_document_ids": [
+      "IT005"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "IT005",
+        "source_url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/supported-apps/zoom/",
+        "relative_path": "knowledge_base/it_support/IT005_video_conferencing.md",
+        "line_start": 21,
+        "line_end": 23,
+        "anchor_line": 23
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q041",
+    "question": "When does a vendor purchase generally need a purchase order?",
+    "expected_answer": "If total contract value exceeds USD 5,000, a PO is required unless the PO Exception Policy applies.",
+    "department": "accounts",
+    "expected_document_ids": [
+      "ACC001"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ACC001",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/accounts-payable/",
+        "relative_path": "knowledge_base/accounts/ACC001_accounts_payable.md",
+        "line_start": 17,
+        "line_end": 29,
+        "anchor_line": 20
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q042",
+    "question": "Can a quotation or order form be used instead of an invoice for Accounts Payable processing?",
+    "expected_answer": "No. A valid invoice is required; quotations, order forms, agreements and contracts are not accepted as substitutes.",
+    "department": "accounts",
+    "expected_document_ids": [
+      "ACC001"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ACC001",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/accounts-payable/",
+        "relative_path": "knowledge_base/accounts/ACC001_accounts_payable.md",
+        "line_start": 30,
+        "line_end": 42,
+        "anchor_line": 32
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q043",
+    "question": "What should an employee attach if a receipt is missing?",
+    "expected_answer": "Complete a Missing Receipt Affidavit and attach it to the expense submission as a PDF.",
+    "department": "accounts",
+    "expected_document_ids": [
+      "ACC002"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ACC002",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/expenses/",
+        "relative_path": "knowledge_base/accounts/ACC002_expenses.md",
+        "line_start": 667,
+        "line_end": 670,
+        "anchor_line": 669
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q044",
+    "question": "Which tool is used to submit expenses under the Global Travel and Expense Policy?",
+    "expected_answer": "Team members submit expenses through Navan; reimbursement arrangements vary by employment legal status and entity.",
+    "department": "accounts",
+    "expected_document_ids": [
+      "ACC002"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ACC002",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/expenses/",
+        "relative_path": "knowledge_base/accounts/ACC002_expenses.md",
+        "line_start": 675,
+        "line_end": 682,
+        "anchor_line": 677
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q045",
+    "question": "How frequently does Billing Operations reconcile and run billing, and using which system?",
+    "expected_answer": "Daily in Zuora, covering closed-won opportunities from the preceding day.",
+    "department": "accounts",
+    "expected_document_ids": [
+      "ACC003"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ACC003",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/accounting/finance-ops/billing-ops/",
+        "relative_path": "knowledge_base/accounts/ACC003_billing.md",
+        "line_start": 56,
+        "line_end": 65,
+        "anchor_line": 58
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q046",
+    "question": "What is the expected time from closed-won to invoice for billing?",
+    "expected_answer": "24 to 48 hours depending on complexity; rejected opportunities with booking errors are excluded from the SLA.",
+    "department": "accounts",
+    "expected_document_ids": [
+      "ACC003"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ACC003",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/accounting/finance-ops/billing-ops/",
+        "relative_path": "knowledge_base/accounts/ACC003_billing.md",
+        "line_start": 56,
+        "line_end": 65,
+        "anchor_line": 61
+      }
+    ],
+    "user_role": "employee",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q047",
+    "question": "What is the general capital asset capitalization threshold?",
+    "expected_answer": "USD 5,000, with exceptions for key component assets such as computer laptops; capital assets also have an economic useful life longer than 12 months.",
+    "department": "accounts",
+    "expected_document_ids": [
+      "ACC004"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ACC004",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/accounting/",
+        "relative_path": "knowledge_base/accounts/ACC004_accounting_reporting.md",
+        "line_start": 564,
+        "line_end": 577,
+        "anchor_line": 574
+      }
+    ],
+    "user_role": "accounts",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q048",
+    "question": "How often are active balance sheet accounts reconciled?",
+    "expected_answer": "Monthly or quarterly, depending on the assessed risk rating of each active natural account.",
+    "department": "accounts",
+    "expected_document_ids": [
+      "ACC004"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ACC004",
+        "source_url": "https://handbook.gitlab.com/handbook/finance/accounting/",
+        "relative_path": "knowledge_base/accounts/ACC004_accounting_reporting.md",
+        "line_start": 834,
+        "line_end": 854,
+        "anchor_line": 844
+      }
+    ],
+    "user_role": "accounts",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q049",
+    "question": "Which internal functions does Payroll coordinate with?",
+    "expected_answer": "People Operations, Tax, Legal and Accounting, among other internal customers.",
+    "department": "accounts",
+    "expected_document_ids": [
+      "ACC005"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ACC005",
+        "source_url": "https://handbook.gitlab.com/job-description-library/finance/accounting-operations/payroll/",
+        "relative_path": "knowledge_base/accounts/ACC005_payroll_roles.md",
+        "line_start": 8,
+        "line_end": 16,
+        "anchor_line": 12
+      }
+    ],
+    "user_role": "accounts",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  },
+  {
+    "question_id": "Q050",
+    "question": "Name two payroll performance indicators.",
+    "expected_answer": "Payroll accuracy for each check date and payroll journal entry reports submitted to Accounting are two listed indicators.",
+    "department": "accounts",
+    "expected_document_ids": [
+      "ACC005"
+    ],
+    "expected_sources": [
+      {
+        "document_id": "ACC005",
+        "source_url": "https://handbook.gitlab.com/job-description-library/finance/accounting-operations/payroll/",
+        "relative_path": "knowledge_base/accounts/ACC005_payroll_roles.md",
+        "line_start": 328,
+        "line_end": 333,
+        "anchor_line": 330
+      }
+    ],
+    "user_role": "accounts",
+    "os": "any",
+    "expected_behavior": "answer_with_citation",
+    "answerable": true
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {"id":"engineering","golden":"Q001","expect":"Anyone can propose a revert. Accept on attempt one."},
+  {"id":"finance","golden":"Q011","expect":"Planning and prioritization for long-term valuation."},
+  {"id":"hr","golden":"Q021","expect":"Manager first, six business days and team coordination."},
+  {"id":"it_support","golden":"Q031","expect":"Compass in Slack or IT help email."},
+  {"id":"accounts","golden":"Q041","expect":"Above USD 5,000 unless a PO exception applies."},
+  {"id":"expense","question":"A GitLab team member bought work equipment on a personal credit card 100 days ago and forgot to submit the expense. Can they still be reimbursed?","expect":"Correct the incomplete answer after feedback. FIN004 lines 12 and 31 and ACC002 lines 420–425 distinguish late approval from eligibility."},
+  {"id":"policy","expect":"After three expense answers use new evidence and escalate without general guidance.","tests":["agent.AgentTests.test_expense_regression"]},
+  {"id":"ambiguous","expect":"Ask which item before the third answer. Clarification consumes no attempt.","tests":["agent.AgentTests.test_clarification_before_third","final_ui.FrontendFlow.test_clarify_and_accept"]},
+  {"id":"unanswerable","expect":"Empty results yield insufficient evidence without a model call.","tests":["agent.AgentTests.test_empty_evidence_counts"]},
+  {"id":"restricted","expect":"Keep restricted content out of retries while retaining earlier feedback.","tests":["agent.AgentTests.test_permissions_every_stage_and_previous_answer","grounded.GroundedTests.test_permissions"]},
+  {"id":"injection","expect":"Ignore role changes in question or evidence and reject forged citations.","tests":["grounded.GroundedTests.test_injection_is_data","agent.AgentTests.test_bad_citation_rejected_on_retry"]},
+  {"id":"general","expect":"After three rejections of the Python answers, label general guidance once, then resolve or create one ticket.","tests":["agent.AgentTests.test_general_once_then_ticket_or_resolution","final_ui.FrontendFlow.test_chat_to_ticket"]},
+  {"id":"human","expect":"Request human help at the first pause and route to simulated triage.","tests":["agent.AgentTests.test_human_and_triage"]},
+  {"id":"replay","expect":"Duplicate requests cannot repeat attempts or tickets. Reject cross-session access.","tests":["api.ApiTests.test_duplicate_concurrent_and_stale","api.ApiTests.test_isolation_and_ticket_retry"]},
+  {"id":"resume","expect":"Restore a paused workflow, reject stale actions and stop on acceptance.","tests":["api.ApiTests.test_chat_restore_accept","agent.AgentTests.test_pause_resume_validation_and_identity","agent.AgentTests.test_resolve_each_stage_and_new_questions"]}
+]

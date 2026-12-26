@@ -1,0 +1,23 @@
+{
+  "mode": "offline scripted workflow checks",
+  "passed": 15,
+  "total": 15,
+  "success_rate": 1.0,
+  "scenarios": {
+    "engineering": true,
+    "finance": true,
+    "hr": true,
+    "it_support": true,
+    "accounts": true,
+    "expense": true,
+    "policy": true,
+    "ambiguous": true,
+    "unanswerable": true,
+    "restricted": true,
+    "injection": true,
+    "general": true,
+    "human": true,
+    "replay": true,
+    "resume": true
+  }
+}

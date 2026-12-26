@@ -1,0 +1,47 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	initialize_question(initialize_question)
+	direct_rag(direct_rag)
+	corrective_rag(corrective_rag)
+	advanced_rag(advanced_rag)
+	generate_grounded_answer(generate_grounded_answer)
+	collect_feedback(collect_feedback)
+	rewrite_query(rewrite_query)
+	collect_clarification(collect_clarification)
+	evaluate_fallback(evaluate_fallback)
+	general_ai_fallback(general_ai_fallback)
+	resolve_question(resolve_question)
+	escalate_to_human(escalate_to_human)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> initialize_question;
+	advanced_rag --> generate_grounded_answer;
+	collect_clarification -.-> advanced_rag;
+	collect_clarification -.-> corrective_rag;
+	collect_clarification -.-> direct_rag;
+	collect_clarification -.-> escalate_to_human;
+	collect_feedback -.-> escalate_to_human;
+	collect_feedback -.-> evaluate_fallback;
+	collect_feedback -.-> resolve_question;
+	collect_feedback -.-> rewrite_query;
+	corrective_rag --> generate_grounded_answer;
+	direct_rag --> generate_grounded_answer;
+	evaluate_fallback -.-> escalate_to_human;
+	evaluate_fallback -.-> general_ai_fallback;
+	general_ai_fallback -.-> collect_feedback;
+	general_ai_fallback -.-> escalate_to_human;
+	generate_grounded_answer -.-> collect_clarification;
+	generate_grounded_answer -.-> collect_feedback;
+	initialize_question --> direct_rag;
+	rewrite_query -.-> advanced_rag;
+	rewrite_query -.-> collect_clarification;
+	rewrite_query -.-> corrective_rag;
+	escalate_to_human --> __end__;
+	resolve_question --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
