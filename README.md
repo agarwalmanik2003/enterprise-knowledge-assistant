@@ -1,69 +1,97 @@
-# Enterprise Knowledge Assistant
+# Nexus — Enterprise Knowledge Assistant
 
-A feedback-driven RAG chatbot that answers workplace questions from 25 public GitLab handbook documents across Engineering, Finance, HR, IT Support and Accounts. Each grounded answer links to the source passages and their original line numbers.
+Nexus answers workplace questions using 25 public GitLab handbook documents across Engineering, Finance, HR, IT Support and Accounts. Users can inspect source passages and line numbers, request a better answer or open a simulated support ticket.
 
-[Local setup](docs/implementation.md#fresh-macos-installation) · [API reference](docs/implementation.md#endpoints) · [Evaluation report](evaluation/evaluation_report.md)
+[Setup guide](docs/implementation.md#fresh-macos-installation) · [React frontend](frontend-react/README.md) · [API reference](docs/implementation.md#endpoints) · [Retrieval benchmark](#retrieval-results)
+
+## Choose a frontend
+
+Both interfaces use the same FastAPI backend and LangGraph workflow.
+
+| Interface | Best for |
+| --- | --- |
+| [React](http://127.0.0.1:5173) · TypeScript, Vite and Tailwind CSS | Searching, renaming and switching chats, filtering tickets, and using light or dark mode |
+| [Streamlit](http://127.0.0.1:8501) · Python | A simpler chat interface with an explicit department filter and a My Tickets view |
+
+React keeps a conversation index in the current browser tab. PostgreSQL stores workflow checkpoints. Reopening a chat checks access through FastAPI. Removing a sidebar entry leaves the server checkpoint intact. Each frontend opens its own demo session.
+
+## Run locally
+
+For a fresh installation, follow the [macOS setup guide](docs/implementation.md#fresh-macos-installation) for Python, PostgreSQL 18, pgvector and the knowledge base. If the database is already populated, skip ingestion. Keep database credentials and the Groq API key in the project root’s `.env` using [`.env.example`](.env.example) as a template.
+
+**1. Start FastAPI** from the project root. [Health check](http://127.0.0.1:8000/health) · [Interactive API docs](http://127.0.0.1:8000/docs)
+
+```sh
+.venv/bin/python -m uvicorn app.api.main:app --host 127.0.0.1 --port 8000
+```
+
+**2. Start React** in a second terminal from the project root. Use Node.js 22.12+ and npm. Run `npm ci` on first setup or after the lockfile changes.
+
+```sh
+cd frontend-react
+npm ci
+npm run dev
+```
+
+Open [Nexus](http://127.0.0.1:5173) and select **Settings → Check connection**. Vite forwards API requests to FastAPI on port 8000. The connection check uses no Groq quota.
+
+**Optional — Start Streamlit** in a separate terminal from the project root. You can run it alongside React or on its own with FastAPI.
+
+```sh
+.venv/bin/python -m streamlit run frontend/app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open [Streamlit](http://127.0.0.1:8501) and select a demo profile and optional department.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    UI[Streamlit] <--> API[FastAPI]
+    React[React + Vite] <-->|HTTP| API[FastAPI]
+    Streamlit[Streamlit] <-->|HTTP| API
     API <--> G[LangGraph]
     G <--> DB[(PostgreSQL + pgvector)]
     G --> R[Hybrid search] --> B[BGE reranker]
     B --> L[Groq] --> V[Citation validation] --> G
 ```
 
-The ingestion pipeline splits Markdown by heading and embeds 946 passages locally with BGE. At query time, PostgreSQL filters documents by access group before vector and full-text search. Reciprocal rank fusion combines the rankings, and a local reranker selects evidence for GPT-OSS-20B. Python validates source IDs and attaches citations.
+The ingestion pipeline splits Markdown by heading and embeds 946 passages locally with BGE. PostgreSQL filters documents by access group before vector and full-text search. Reciprocal rank fusion combines the rankings. A local cross-encoder reranks the candidates, and GPT-OSS-20B generates an answer from selected passages. Python validates source IDs and attaches citations.
 
 <a id="graph"></a>
 
 ## How feedback changes the answer
 
-1. **Search the handbook.** The user can inspect citations, accept the answer or explain what is missing.
-2. **Refine the search.** LangGraph can rewrite the query, ask for clarification and broaden retrieval over a maximum of three knowledge-base attempts.
-3. **Offer a next step.** Eligible questions can receive clearly labelled General AI guidance with its own feedback prompt. Users can request simulated human support at any feedback or clarification step.
+Try asking *“Who can propose reverting a merge request at GitLab?”* Expand **Sources** to inspect the cited passages.
 
-PostgreSQL checkpoints preserve progress between turns. [View the full workflow](docs/implementation.md#graph).
+1. **Yes** resolves the question. **No** lets you explain what was missing.
+2. LangGraph can refine the search and ask for clarification across up to three knowledge-base attempts.
+3. After three rejected answers, eligible questions receive labelled General AI guidance with a separate feedback prompt. Rejecting that guidance or reaching an ineligible fallback creates a simulated ticket. You can also request support directly.
+
+[View the full workflow](docs/implementation.md#graph)
 
 ## Retrieval results
 
-The [50-question benchmark](evaluation/golden_dataset.json) measured whether the expected document and evidence line appeared in the top five passages.
+The [50-question benchmark](evaluation/golden_dataset.json) measures whether the expected document and evidence line appear in the top five passages.
 
 | Method | Document Hit@5 | Evidence Hit@5 | Mean search time |
 | --- | ---: | ---: | ---: |
-| Hybrid search | 94% | 84% | 41 ms |
-| Hybrid search with reranking | 98% | 88% | 1,240 ms |
+| Hybrid search | 94% | 84% | 42 ms |
+| Hybrid search with reranking | 98% | 88% | 1,296 ms |
 
-Reranking found the expected document for 49 of 50 questions at a higher CPU cost. These scores measure retrieval. Both live answers reviewed in the [evaluation report](evaluation/evaluation_report.md#rubric-and-findings) had valid citations but only partial factual support.
+Reranking found the expected document for 49 of 50 questions and the evidence line for 44. A valid citation can still leave a claim unsupported, so verify important decisions against the source.
 
-## Run locally
-
-**First run:** Follow the [macOS installation guide](docs/implementation.md#fresh-macos-installation) to set up Python 3.12, PostgreSQL 18, pgvector and the knowledge base. Configure database credentials and a Groq API key in a local copy of [`.env.example`](.env.example).
-
-From the project root, start each service in a separate terminal.
-
-**FastAPI** · [Interactive API docs](http://127.0.0.1:8000/docs)
-
-```sh
-.venv/bin/python -m uvicorn app.api.main:app --host 127.0.0.1 --port 8000
-```
-
-**Streamlit** · [Open the chatbot](http://127.0.0.1:8501)
-
-```sh
-.venv/bin/python -m streamlit run frontend/app.py --server.address 127.0.0.1 --server.port 8501
-```
-
-Try asking *“Can I claim an equipment expense after 100 days?”* Then choose **No** and ask how late approval differs from reimbursement eligibility.
+[Final evaluation](FINAL_EVALUATION.md) · [Raw results](evaluation/phase18_2_retrieval.txt) · [Benchmark code](evaluation/retrieval.py)
 
 ## Offline tests
 
-With dependencies installed, run the default suite without live Groq calls. Integration tests are opt-in.
+Run from the project root with dependencies installed. The React browser tests require Google Chrome. Live Groq and database integration tests are opt-in.
 
 ```sh
-.venv/bin/python -m unittest discover
+.venv/bin/python -m unittest discover -s tests
+cd frontend-react
+npm test
+npm run typecheck
+npm run build
 ```
 
-**Demo boundaries:** Profiles and support tickets are simulated. Live generation sends selected excerpts and question context to Groq. Use public sample data only. See the [source metadata](data/metadata.json) and [GitLab license](data/LICENSE).
+**Demo limits** — Profiles and tickets are simulated. Live questions and selected excerpts are sent to Groq. Use public sample data only. [Source metadata](data/metadata.json) · [GitLab license](data/LICENSE)

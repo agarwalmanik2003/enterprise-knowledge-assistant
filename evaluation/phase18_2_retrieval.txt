@@ -1,0 +1,5 @@
+50 questions | recall hit MRR evidence mean_ms
+vector  0.9400 0.9400 0.9200 0.8200 42.4946
+keyword  0.2800 0.2800 0.2800 0.2400 15.1644
+hybrid  0.9400 0.9400 0.9200 0.8400 42.3326
+hybrid reranked 0.9800 0.9800 0.9800 0.8800 1295.9964
