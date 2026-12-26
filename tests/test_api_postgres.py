@@ -3,6 +3,7 @@
 import os
 import unittest
 from contextlib import nullcontext
+from datetime import datetime
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
@@ -147,6 +148,12 @@ class ApiDatabaseTests(unittest.TestCase):
                 action = dict(request_id=str(uuid4()), feedback_action_id=view["feedback_action_id"])
                 ticket = fresh.post(path+"/escalate", headers=headers, json=action)
                 self.assertEqual(ticket.status_code, 200, ticket.text)
-                self.assertEqual(fresh.get("/api/v1/tickets", headers=headers).json(), [ticket.json()])
+                listed = fresh.get("/api/v1/tickets", headers=headers).json()
+                self.assertEqual(len(listed), 1)
+                detail = fresh.get("/api/v1/tickets/" + ticket.json()["ticket_id"], headers=headers)
+                self.assertEqual(detail.json(), listed[0])
+                created = datetime.fromisoformat(listed[0].pop("created_at"))
+                self.assertIsNotNone(created.utcoffset())
+                self.assertEqual(listed, [ticket.json()])
                 conn.execute("UPDATE pg_temp.api_sessions SET expires_at=now()")
                 self.assertEqual(fresh.get(path, headers=headers).status_code, 401)

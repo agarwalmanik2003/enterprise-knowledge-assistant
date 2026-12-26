@@ -3,6 +3,7 @@
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
+from datetime import datetime, timezone
 from threading import Lock
 from unittest.mock import Mock, patch
 from uuid import uuid4
@@ -76,7 +77,9 @@ class Memory:
         return self.saved.setdefault(state["question_id"], ticket_details(state))
 
     def tickets(self, who, ticket_id=None):
-        return [t for t in self.saved.values() if t["session_id"] == who.session_id
+        return [dict(t, created_at=datetime(2026, 1, 5, 12, 30, tzinfo=timezone.utc))
+                for t in self.saved.values() if t["session_id"] == who.session_id
+                and t["user_id"] == who.user_id
                 and (not ticket_id or t["ticket_id"] == ticket_id)]
 
 
@@ -187,10 +190,12 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(ticket["assigned_department"], "finance")
         self.assertEqual(self.client.post(url, headers=self.headers, json=body).json(), ticket)
         tickets = BASE+"/tickets"
-        self.assertEqual(self.client.get(tickets, headers=self.headers).json(), [ticket])
+        self.assertNotIn("created_at", ticket)
+        listed = self.client.get(tickets, headers=self.headers).json()
+        self.assertEqual(listed, [dict(ticket, created_at="2026-01-05T12:30:00Z")])
         self.assertEqual(self.client.get(tickets, headers=other).json(), [])
         detail = tickets + "/" + ticket["ticket_id"]
-        self.assertEqual(self.client.get(detail, headers=self.headers).json(), ticket)
+        self.assertEqual(self.client.get(detail, headers=self.headers).json(), listed[0])
         self.assertEqual(self.client.get(detail, headers=other).status_code, 404)
 
     def test_duplicate_concurrent_and_stale(self):

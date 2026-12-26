@@ -3,7 +3,7 @@
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictBool
 
 Department = Literal["engineering", "finance", "hr", "it_support", "accounts"]
 Profile = Literal["employee", "engineering", "finance", "hr", "it_support", "accounts"]
@@ -71,6 +71,11 @@ class Ticket(BaseModel):
     rag_attempt_count: int
     simulated: Literal[True] = True
     confirmation: str = "Simulated support request recorded. No real team was contacted."
+
+
+class TicketDetails(Ticket):
+    """Only ticket reads include the database creation time."""
+    created_at: AwareDatetime
 
 
 class ChatResponse(BaseModel):

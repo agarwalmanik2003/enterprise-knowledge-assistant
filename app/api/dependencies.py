@@ -80,7 +80,7 @@ class Store:
 
     def tickets(self, who: Identity, ticket_id: str | None = None) -> list[dict]:
         return self.conn.execute("""
-            SELECT ticket_id,question_id,assigned_department,status,escalation_reason,rag_attempt_count
+            SELECT ticket_id,question_id,assigned_department,status,escalation_reason,rag_attempt_count,created_at
             FROM support_tickets WHERE session_id=%s AND user_id=%s
             AND (%s::uuid IS NULL OR ticket_id=%s) ORDER BY created_at DESC
         """, (who.session_id, who.user_id, ticket_id, ticket_id)).fetchall()
