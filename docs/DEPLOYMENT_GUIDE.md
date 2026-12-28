@@ -1,37 +1,39 @@
-# Deploy Nexus locally
+# Nexus deployment guide
 
-[Architecture](ARCHITECTURE.md) · [Grafana](#optional-grafana-dashboard) · [Troubleshooting](TROUBLESHOOTING_RUNBOOK.md)
+[First-time setup](#first-time-setup) · [Start Nexus](#run-the-services) · [Verify](#verify-without-generating-an-answer) · [Grafana](#optional-grafana-dashboard) · [Troubleshooting](TROUBLESHOOTING_RUNBOOK.md)
 
-**Already set up?** Start at [Run the services](#run-the-services). Keep the existing database, exports and `.env`. Run commands from the repository root unless a step changes directories. The checks below require no Groq generation.
+For an existing macOS installation, go straight to [Run the services](#run-the-services). Run commands from the repository root unless indicated otherwise.
 
-## 1. Prepare a fresh macOS installation
+| Service | Local address | Purpose |
+|---|---|---|
+| React | [127.0.0.1:5173](http://127.0.0.1:5173) | Primary chat interface |
+| FastAPI | [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) | Chat API and interactive documentation |
+| PostgreSQL 18 + pgvector | `localhost:5432` | Knowledge base, workflow state and tickets |
+| Streamlit | [127.0.0.1:8501](http://127.0.0.1:8501) | Optional chat interface |
+| Grafana | [127.0.0.1:3000](http://127.0.0.1:3000) | Optional operations dashboard |
 
-Use Homebrew, Python 3.12, Node.js 22.12+ with npm, PostgreSQL 18 and the pgvector server extension. Google Chrome is needed for the React browser tests. Initial package and Hugging Face downloads require internet access. CPU is the default for local inference.
+## First-time setup
+
+### 1. Install dependencies
+
+Use macOS with Git, Homebrew and Node.js 22.12+ with npm. Install Node with `brew install node` if needed. If you already have the repository, start in its root and skip the first two commands.
 
 ```sh
+git clone https://github.com/agarwalmanik2003/enterprise-knowledge-assistant.git
+cd enterprise-knowledge-assistant
 brew install python@3.12 postgresql@18 pgvector
 export PATH="$(brew --prefix postgresql@18)/bin:$PATH"
 brew services start postgresql@18
-python3.12 --version
-node --version
-npm --version
-psql --version
-```
 
-If Node is missing, install it with `brew install node` and check the version again. Repeat the `export PATH` line in any new terminal that cannot find `psql` or `pg_isready`. Install dependencies once, using the committed npm lockfile.
-
-```sh
 python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip check
+.venv/bin/python -m pip install -r requirements.txt
 (cd frontend-react && npm ci)
 cp -n .env.example .env
 ```
 
-## 2. Configure PostgreSQL and the environment
+### 2. Configure PostgreSQL and credentials
 
-**New database only.** Open `psql -d postgres` as the local PostgreSQL administrator. Run these commands inside psql. The password prompt keeps the value out of shell history.
+**New database only.** Run `psql -d postgres` as the local database administrator, then enter the following commands.
 
 ```sql
 CREATE ROLE knowledge_user LOGIN;
@@ -42,35 +44,15 @@ CREATE EXTENSION IF NOT EXISTS vector;
 \q
 ```
 
-The server extension is named `vector`. The Python `pgvector` dependency supplies the client adapter. Keep both installed.
+Set `DB_PASSWORD` in the root `.env` to the password you just created. Add `GROQ_API_KEY` for live answers. Keep the remaining [template defaults](../.env.example) for local use. Exported variables take precedence. Keep credentials out of Git and frontend files.
 
-Edit the root `.env` privately using [the template](../.env.example). [Configuration](../app/config.py) gives exported environment variables precedence over file values.
+### 3. Initialize the database and knowledge base
 
-| Setting | Local value or action |
-|---|---|
-| `DB_HOST`, `DB_PORT` | `localhost`, `5432` |
-| `DB_NAME`, `DB_USER` | `knowledge_db`, `knowledge_user` |
-| `DB_PASSWORD` | Enter the local role password privately. |
-| `GROQ_API_KEY` | Required for live answers. Leave blank for offline checks and expect degraded health. |
-| `GROQ_MODEL`, `GROQ_TEMPERATURE` | `openai/gpt-oss-20b`, `0.2` |
-| `GROQ_CONTEXT_TOKENS`, `GROQ_MAX_COMPLETION_TOKENS`, `GROQ_TIMEOUT_SECONDS` | `2000`, `800`, `30` |
-| `EMBEDDING_MODEL`, `EMBEDDING_DIMENSION` | `BAAI/bge-small-en-v1.5`, `384` |
-| `EMBEDDING_DEVICE`, `EMBEDDING_BATCH_SIZE` | `cpu`, `32` |
-
-React works with defaults. For overrides, copy [the frontend template](../frontend-react/.env.example) to `frontend-react/.env` without overwriting an existing file. `BACKEND_ORIGIN` sets Vite's proxy target. `VITE_APP_NAME` sets the public name. Never place backend credentials in frontend files.
-
-## 3. Initialize an empty installation
-
-First run the read-only connection check. Expect matching database and role, a pgvector version and cosine similarity `1.000000`.
-
-```sh
-.venv/bin/python -m app.database.connection
-```
-
-**The following block writes files and database state.** Run it once for a fresh installation. Stop on the first failure. Skip this block for a populated installation.
+**Run once on an empty installation.** These commands create tables, download local models and store embeddings. Stop if any command fails.
 
 ```sh
 source .venv/bin/activate
+python -m app.database.connection
 python -m app.database.init_db
 python -m app.ingestion.loader
 python -m app.ingestion.chunker
@@ -80,105 +62,54 @@ python -m app.agent.checkpoints
 python -m app.api.setup
 ```
 
-- `init_db` applies migrations 001 and 002 for documents, chunks and full-text search.
-- The loader validates 25 Markdown files. The chunker exports `data/processed/chunks.json` for inspection. Both the embedder and store reconstruct the chunks from the originals.
-- The embedder writes `data/processed/embeddings.json`. Skip generation if a matching export already exists. The store validates and persists 946 vectors for this snapshot.
-- `checkpoints` sets up LangGraph and migration 003 for tickets. `api.setup` applies migration 004 for sessions and request tracking.
-
 ## Run the services
 
-**Terminal 1 · FastAPI** — [API docs](http://127.0.0.1:8000/docs). Start PostgreSQL first if stopped. The Uvicorn command sets its own host and port. To use `API_HOST` and `API_PORT` from the environment instead, run `.venv/bin/python -m app.api.main` and match the Vite proxy target.
+Check `brew services list`. If PostgreSQL is stopped, run `brew services start postgresql@18`. Start the API and your preferred frontend in separate terminals.
+
+**Terminal 1 · FastAPI**
 
 ```sh
 .venv/bin/python -m uvicorn app.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-**Terminal 2 · React** — [Open Nexus](http://127.0.0.1:5173). Vite uses strict port 5173 and proxies `/api/v1/` and `/health` to FastAPI.
+**Terminal 2 · [React](http://127.0.0.1:5173)**
 
 ```sh
-cd frontend-react
-npm run dev
+(cd frontend-react && npm run dev)
 ```
 
-**Optional terminal · [Streamlit](http://127.0.0.1:8501)** — uses the same API with a separate demo session.
+**Optional · [Streamlit](http://127.0.0.1:8501)**
 
 ```sh
 .venv/bin/python -m streamlit run frontend/app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-## Optional Grafana dashboard
-
-Grafana reads saved workflow outcomes and simulated tickets directly from PostgreSQL. It runs independently of FastAPI, React, Streamlit and Groq. Nexus also works with Grafana stopped.
-
-### First installation
-
-After `app.agent.checkpoints` and `app.api.setup` have created the required tables, follow the [macOS Grafana setup](../grafana/README.md#fresh-setup-on-another-mac). Skip installation on an already configured Mac.
-
-1. Configure SCRAM password authentication for the dedicated `nexus_grafana` login. Run [setup.sql](../grafana/setup.sql) and then [recent_tickets.sql](../grafana/recent_tickets.sql) once as a database administrator. The reader gets three aggregate views and one restricted ticket view.
-2. Install Grafana with Homebrew and bind it to `127.0.0.1:3000`. Configure the **Nexus Analytics** PostgreSQL data source for `knowledge_db` at `127.0.0.1:5432` using `nexus_grafana`. Keep the reader password separate from the Grafana sign-in password and the application credentials.
-3. Choose **Save & test**, then **Dashboards → New → Import**. Upload [nexus.json](../grafana/nexus.json) and select **Nexus Analytics**. For an older eight-panel installation, follow the [upgrade steps](../grafana/README.md#upgrade-an-existing-eight-panel-dashboard) instead.
-
-### Start and verify
-
-On the configured Mac, Homebrew starts both services at login. Check `brew services list` and run only the start commands for stopped services. Closing Terminal leaves them running.
-
-```sh
-brew services list
-brew services start postgresql@18
-brew services start grafana
-curl -fsS http://127.0.0.1:3000/api/health
-```
-
-Open the [local dashboard](http://127.0.0.1:3000/d/nexus-operations/nexus-c2b7-ai-resolutions-and-support) and sign in to Grafana. The health endpoint checks Grafana's own database. To verify the Nexus connection, compare the five cards with the output of this read-only check from the repository root. Use the PostgreSQL reader password when prompted.
-
-```sh
-psql -X -W -h 127.0.0.1 -U nexus_grafana -d knowledge_db -v ON_ERROR_STOP=1 -f grafana/verify.sql
-```
-
-Expect six true balance checks, five ticket columns, four SELECT grants and zero unexpected privileges. The donut counts should add up to total questions. Only the daily trend follows the time picker. The dashboard refreshes every five minutes while open.
-
-**Access scope.** Restrict Grafana access to operators who may see tickets across sessions. The latest 20 tickets show only ID, department, creation time in IST, RAG attempt count and status. The views exclude question text, user IDs and session credentials.
-
-To stop only Grafana, run `brew services stop grafana`. To enable it again at login, run `brew services start grafana`.
-
 ## Verify without generating an answer
 
-1. Check the direct and proxied endpoints. Both should return the same readiness fields. In React, select **Settings → Check connection**.
+Check FastAPI directly and through React's Vite proxy. Skip the second command if using only Streamlit.
 
-   ```sh
-   curl -fsS http://127.0.0.1:8000/health
-   curl -fsS http://127.0.0.1:5173/health
-   ```
+```sh
+curl -fsS http://127.0.0.1:8000/health
+curl -fsS http://127.0.0.1:5173/health
+```
 
-   **Read the JSON even on HTTP 200.** With a configured key, expect `status=ok` and true values for `postgresql`, `pgvector`, `workflow_ready` and `groq_configured`. A blank key also makes `workflow_ready` false. Health checks neither test the key with Groq nor load the local models.
+Check the JSON for `status=ok`, even when HTTP returns 200. A missing Groq key produces degraded health. These checks use no Groq quota and do not validate the key with the provider.
 
-2. Verify the stored snapshot using a read-only query with the default connection settings.
+Verify the bundled dataset. Expect **25 documents, 946 chunks and 946 vectors**.
 
-   ```sh
-   psql -h localhost -p 5432 -U knowledge_user -d knowledge_db \
-     -c "SELECT (SELECT count(*) FROM documents) AS documents, count(*) AS chunks, count(embedding) AS vectors FROM chunks;"
-   ```
+```sh
+psql -h localhost -U knowledge_user -d knowledge_db \
+  -c "SELECT (SELECT count(*) FROM documents) AS documents, count(*) AS chunks, count(embedding) AS vectors FROM chunks;"
+```
 
-   Expect **25 documents, 946 chunks and 946 vectors**.
+For additional checks, see [offline tests](../README.md#offline-tests) and [retrieval verification](TROUBLESHOOTING_RUNBOOK.md#5-cross-encoder-reranker).
 
-3. Exercise local hybrid retrieval. First use may download the reranker. Look for `ENG001` among the top five and inspect the source near lines 18–19.
+## Optional Grafana dashboard
 
-   ```sh
-   .venv/bin/python -m app.retrieval.retriever --groups employee \
-     --query "Who can propose reverting a merge request at GitLab?"
-   ```
+Follow the [Grafana setup guide](../grafana/README.md#fresh-setup-on-another-mac) once after database initialization. On a configured Mac, Homebrew starts Grafana at login. If stopped, run `brew services start grafana`.
 
-4. Check mocked workflow behavior, React browser tests, TypeScript and the production build.
+[Open the dashboard](http://127.0.0.1:3000/d/nexus-operations/nexus-c2b7-ai-resolutions-and-support) and compare the cards with the [read-only database checks](../grafana/README.md#2-verify-permissions-and-counts). Grafana reads restricted PostgreSQL views every five minutes, independently of the chat services. Limit access to operators authorized to see the latest 20 tickets across sessions.
 
-   ```sh
-   .venv/bin/python -m unittest tests.test_agent tests.test_api tests.test_llm_requests
-   (cd frontend-react && npm test && npm run build)
-   ```
+## Before production
 
-   The build includes type checking and writes `frontend-react/dist/`. Live answer quality remains a separate, quota-consuming check.
-
-## Production direction · proposed
-
-Serve the React build over HTTPS and proxy `/api/v1/` and `/health` to a supervised FastAPI process. Vite's development proxy is absent from the static build. Review the [local host and origin restrictions](../app/api/main.py) and [settings validation](../app/config.py) before exposing a new hostname.
-
-Replace demo profiles with verified company identity. Keep secrets in a managed store, approve which data may go to Groq and run migrations and ingestion as separate jobs. Use private PostgreSQL with pgvector, tested backups and a standby. Preload model caches and measure memory per worker before scaling. See the [recovery plan](TROUBLESHOOTING_RUNBOOK.md#reliability-improvements).
+Replace demo profiles with verified identities. Serve the React build over HTTPS, proxy `/api/v1/` and `/health` to FastAPI, and review [allowed hosts and origins](../app/api/main.py). Use managed secrets, private PostgreSQL and [tested backups](TROUBLESHOOTING_RUNBOOK.md#reliability-improvements).
