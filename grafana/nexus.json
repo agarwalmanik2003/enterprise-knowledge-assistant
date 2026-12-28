@@ -1,0 +1,774 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_NEXUS",
+      "label": "Nexus Analytics",
+      "description": "Choose the read-only Nexus PostgreSQL data source.",
+      "type": "datasource",
+      "pluginId": "grafana-postgresql-datasource",
+      "pluginName": "PostgreSQL"
+    }
+  ],
+  "id": null,
+  "uid": "nexus-operations",
+  "title": "Nexus · AI resolutions and support",
+  "description": "Each saved question counts once. Totals and breakdowns are all-time. Only the daily trend follows the time picker. The ticket table shows the latest 20 simulated tickets.",
+  "tags": [
+    "Nexus",
+    "Operations"
+  ],
+  "timezone": "Asia/Kolkata",
+  "schemaVersion": 39,
+  "version": 2,
+  "editable": true,
+  "refresh": "5m",
+  "time": {
+    "from": "now-13d/d",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "",
+      "description": "Distinct saved workflows, including CLI and API questions. Retries and feedback share a workflow. All time.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS_NEXUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS_NEXUS}"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT submitted AS \"Value\" FROM nexus_analytics.overview"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 36
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
+          },
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "—",
+          "min": 0,
+          "displayName": "Total questions"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "",
+      "description": "Completed with Yes on a knowledge-base answer or General AI guidance, without a ticket. All time.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS_NEXUS}"
+      },
+      "gridPos": {
+        "x": 5,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS_NEXUS}"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT resolved AS \"Value\" FROM nexus_analytics.overview"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 36
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#2CB5A0"
+          },
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "—",
+          "min": 0,
+          "displayName": "Resolved by AI"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "",
+      "description": "Distinct workflows with a simulated ticket, including direct requests for human help. All time.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS_NEXUS}"
+      },
+      "gridPos": {
+        "x": 10,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS_NEXUS}"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT tickets AS \"Value\" FROM nexus_analytics.overview"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 36
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#E5A031"
+          },
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "—",
+          "min": 0,
+          "displayName": "Tickets raised"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "",
+      "description": "No accepted resolution or ticket yet. Includes abandoned and interrupted workflows. All time.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS_NEXUS}"
+      },
+      "gridPos": {
+        "x": 15,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS_NEXUS}"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT pending AS \"Value\" FROM nexus_analytics.overview"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 36
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#A58AF9"
+          },
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "—",
+          "min": 0,
+          "displayName": "Pending"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "",
+      "description": "Resolved by AI divided by all submitted questions, including pending. A dash means no submissions. All time.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS_NEXUS}"
+      },
+      "gridPos": {
+        "x": 19,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS_NEXUS}"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT resolution_rate AS \"Value\" FROM nexus_analytics.overview"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 36
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#2CB5A0"
+          },
+          "unit": "percent",
+          "decimals": 2,
+          "noValue": "—",
+          "min": 0,
+          "max": 100,
+          "displayName": "AI resolution rate"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "barchart",
+      "title": "Where AI resolved the question · all time",
+      "description": "Counts the accepted stage once. A Yes on General AI belongs only to General AI even though the RAG attempt counter stays at 3.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS_NEXUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS_NEXUS}"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT stage AS \"Accepted answer\", n AS \"Questions\"\nFROM nexus_analytics.overview\nCROSS JOIN LATERAL (VALUES\n  (1, 'Attempt 1', attempt_1),\n  (2, 'Attempt 2', attempt_2),\n  (3, 'Attempt 3', attempt_3),\n  (4, 'General AI', general_ai)\n) AS stages(position_no, stage, n)\nORDER BY position_no"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "showValue": "always",
+        "groupWidth": 0.76,
+        "barWidth": 0.87,
+        "barRadius": 0.16,
+        "stacking": "none",
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#2CB5A0"
+          },
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "—",
+          "min": 0,
+          "custom": {
+            "fillOpacity": 85,
+            "lineWidth": 0,
+            "axisLabel": ""
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "Tickets by department · all time",
+      "description": "Uses the ticket assignment, not the submitter profile. Unassigned tickets go to Triage.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS_NEXUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS_NEXUS}"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT CASE department\n  WHEN 'it_support' THEN 'IT Support'\n  WHEN 'hr' THEN 'HR'\n  ELSE initcap(department)\nEND AS \"Department\", tickets AS \"Tickets\"\nFROM nexus_analytics.department_tickets\nORDER BY tickets DESC, department"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "showValue": "always",
+        "groupWidth": 0.76,
+        "barWidth": 0.87,
+        "barRadius": 0.16,
+        "stacking": "none",
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#E5A031"
+          },
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "—",
+          "min": 0,
+          "custom": {
+            "fillOpacity": 85,
+            "lineWidth": 0,
+            "axisLabel": ""
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 9,
+      "type": "piechart",
+      "title": "Question outcomes",
+      "description": "All time. Each question belongs to one group. Escalated means a simulated ticket was raised. Pending includes unanswered feedback and interrupted workflows.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS_NEXUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS_NEXUS}"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT resolved AS \"Resolved\", tickets AS \"Escalated\", pending AS \"Pending\"\nFROM nexus_analytics.overview"
+        }
+      ],
+      "options": {
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "values": [
+            "value"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        },
+        "sort": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Resolved"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2CB5A0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Escalated"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E5A031"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Pending"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#A58AF9"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Daily outcomes · selected dates (IST)",
+      "description": "Only this panel uses the time picker. Resolutions use the final accepted checkpoint date. Tickets use creation date. Counts cover whole calendar days in Asia/Kolkata. Today is partial.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS_NEXUS}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 12,
+        "w": 16,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS_NEXUS}"
+          },
+          "format": "time_series",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT d.day AS \"time\",\n       coalesce(a.resolved, 0) AS \"Resolved by AI\",\n       coalesce(a.tickets, 0) AS \"Tickets raised\"\nFROM generate_series(\n  date_trunc('day', $__timeFrom()::timestamptz, 'Asia/Kolkata'),\n  date_trunc('day', least($__timeTo()::timestamptz, now()), 'Asia/Kolkata'),\n  interval '1 day', 'Asia/Kolkata'\n) AS d(day)\nLEFT JOIN nexus_analytics.daily a ON a.day = d.day\nORDER BY d.day"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#2CB5A0"
+          },
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "—",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "always",
+            "pointSize": 6,
+            "axisLabel": "Questions or tickets",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tickets raised"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E5A031"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Recent Support Tickets",
+      "description": "Latest 20 simulated tickets across sessions, newest first. Triage means a department has yet to be assigned.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS_NEXUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS_NEXUS}"
+          },
+          "format": "table",
+          "editorMode": "code",
+          "rawQuery": true,
+          "rawSql": "SELECT ticket_id::text AS \"Ticket ID\",\n       CASE assigned_department\n         WHEN 'it_support' THEN 'IT Support'\n         WHEN 'hr' THEN 'HR'\n         ELSE coalesce(initcap(assigned_department), 'Unassigned')\n       END AS \"Department\",\n       created_at AS \"Created (IST)\",\n       rag_attempt_count AS \"RAG attempts\",\n       CASE status\n         WHEN 'simulated_open' THEN 'Open'\n         WHEN 'simulated_triage' THEN 'Triage'\n         ELSE status\n       END AS \"Status\"\nFROM nexus_analytics.recent_tickets\nORDER BY created_at DESC, ticket_id DESC"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "minWidth": 75
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ticket ID"
+            },
+            "properties": [
+              {
+                "id": "custom.minWidth",
+                "value": 316
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Department"
+            },
+            "properties": [
+              {
+                "id": "custom.minWidth",
+                "value": 121
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Created (IST)"
+            },
+            "properties": [
+              {
+                "id": "custom.minWidth",
+                "value": 171
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Created (IST)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD HH:mm:ss"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAG attempts"
+            },
+            "properties": [
+              {
+                "id": "custom.minWidth",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAG attempts"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": []
+}

@@ -1,6 +1,6 @@
 # Deploy Nexus locally
 
-[Architecture](ARCHITECTURE.md) · [Troubleshooting](TROUBLESHOOTING_RUNBOOK.md)
+[Architecture](ARCHITECTURE.md) · [Grafana](#optional-grafana-dashboard) · [Troubleshooting](TROUBLESHOOTING_RUNBOOK.md)
 
 **Already set up?** Start at [Run the services](#run-the-services). Keep the existing database, exports and `.env`. Run commands from the repository root unless a step changes directories. The checks below require no Groq generation.
 
@@ -105,6 +105,41 @@ npm run dev
 ```sh
 .venv/bin/python -m streamlit run frontend/app.py --server.address 127.0.0.1 --server.port 8501
 ```
+
+## Optional Grafana dashboard
+
+Grafana reads saved workflow outcomes and simulated tickets directly from PostgreSQL. It runs independently of FastAPI, React, Streamlit and Groq. Nexus also works with Grafana stopped.
+
+### First installation
+
+After `app.agent.checkpoints` and `app.api.setup` have created the required tables, follow the [macOS Grafana setup](../grafana/README.md#fresh-setup-on-another-mac). Skip installation on an already configured Mac.
+
+1. Configure SCRAM password authentication for the dedicated `nexus_grafana` login. Run [setup.sql](../grafana/setup.sql) and then [recent_tickets.sql](../grafana/recent_tickets.sql) once as a database administrator. The reader gets three aggregate views and one restricted ticket view.
+2. Install Grafana with Homebrew and bind it to `127.0.0.1:3000`. Configure the **Nexus Analytics** PostgreSQL data source for `knowledge_db` at `127.0.0.1:5432` using `nexus_grafana`. Keep the reader password separate from the Grafana sign-in password and the application credentials.
+3. Choose **Save & test**, then **Dashboards → New → Import**. Upload [nexus.json](../grafana/nexus.json) and select **Nexus Analytics**. For an older eight-panel installation, follow the [upgrade steps](../grafana/README.md#upgrade-an-existing-eight-panel-dashboard) instead.
+
+### Start and verify
+
+On the configured Mac, Homebrew starts both services at login. Check `brew services list` and run only the start commands for stopped services. Closing Terminal leaves them running.
+
+```sh
+brew services list
+brew services start postgresql@18
+brew services start grafana
+curl -fsS http://127.0.0.1:3000/api/health
+```
+
+Open the [local dashboard](http://127.0.0.1:3000/d/nexus-operations/nexus-c2b7-ai-resolutions-and-support) and sign in to Grafana. The health endpoint checks Grafana's own database. To verify the Nexus connection, compare the five cards with the output of this read-only check from the repository root. Use the PostgreSQL reader password when prompted.
+
+```sh
+psql -X -W -h 127.0.0.1 -U nexus_grafana -d knowledge_db -v ON_ERROR_STOP=1 -f grafana/verify.sql
+```
+
+Expect six true balance checks, five ticket columns, four SELECT grants and zero unexpected privileges. The donut counts should add up to total questions. Only the daily trend follows the time picker. The dashboard refreshes every five minutes while open.
+
+**Access scope.** Restrict Grafana access to operators who may see tickets across sessions. The latest 20 tickets show only ID, department, creation time in IST, RAG attempt count and status. The views exclude question text, user IDs and session credentials.
+
+To stop only Grafana, run `brew services stop grafana`. To enable it again at login, run `brew services start grafana`.
 
 ## Verify without generating an answer
 

@@ -2,7 +2,7 @@
 
 Nexus answers workplace questions using 25 public GitLab handbook documents across Engineering, Finance, HR, IT Support and Accounts. Users can inspect source passages and line numbers, request a better answer or open a simulated support ticket.
 
-[Setup guide](docs/implementation.md#fresh-macos-installation) · [React frontend](frontend-react/README.md) · [API reference](docs/implementation.md#endpoints) · [Retrieval benchmark](#retrieval-results)
+[Deployment guide](docs/DEPLOYMENT_GUIDE.md) · [React frontend](frontend-react/README.md) · [API reference](docs/implementation.md#endpoints) · [Grafana dashboard](#grafana-dashboard) · [Retrieval benchmark](#retrieval-results)
 
 ## Choose a frontend
 
@@ -43,6 +43,14 @@ Open [Nexus](http://127.0.0.1:5173) and select **Settings → Check connection**
 
 Open [Streamlit](http://127.0.0.1:8501) and select a demo profile and optional department.
 
+## Grafana dashboard
+
+The optional [local dashboard](http://127.0.0.1:3000/d/nexus-operations/nexus-c2b7-ai-resolutions-and-support) tracks AI resolutions by attempt, General AI resolutions, escalations, pending questions and daily trends. Each saved question counts once across all attempts. **Pending** means the question has neither an accepted answer nor a ticket.
+
+Operators can also see ticket counts by department and the 20 most recent simulated tickets across sessions. **Triage** means a ticket is awaiting department assignment. Grafana reads restricted PostgreSQL views every five minutes while the dashboard is open. It works with the chat services stopped and uses no Groq quota.
+
+[Setup and verification](docs/DEPLOYMENT_GUIDE.md#optional-grafana-dashboard) · [Metric definitions](grafana/README.md#how-the-metrics-work) · [Import dashboard JSON](grafana/nexus.json)
+
 ## Architecture
 
 ```mermaid
@@ -51,6 +59,7 @@ flowchart LR
     Streamlit[Streamlit] <-->|HTTP| API
     API <--> G[LangGraph]
     G <--> DB[(PostgreSQL + pgvector)]
+    DB -->|Read-only views| Grafana[Grafana dashboard]
     G --> R[Hybrid search] --> B[BGE reranker]
     B --> L[Groq] --> V[Citation validation] --> G
 ```
